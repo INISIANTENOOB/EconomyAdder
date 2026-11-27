@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+builds/
+out/
+
+# Jars locais (o jar do plugin vai para as Releases)
+libs/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

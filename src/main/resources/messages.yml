@@ -1,0 +1,244 @@
+# Mensagens gerais do sistema
+messages:
+  others:
+    receiveCoinsOn: '&aativado'
+    receiveCoinsOff: '&cdesativado'
+  currency:
+    one: 'coin'
+    more: 'coins'
+  requests:
+    invalid-target: '&cO jogador solicitado não encontra-se online ou é inexistente.'
+    invalid-money: '&cO dinheiro inserido não é válido.'
+    no-time: '&cVocê demorou muito para responder'
+    link-error: ':x: Ocorreu um erro, você precisa vincular novamente sua conta.'
+    link-discord: ':x: Você precisa ter uma conta vinculada a este discord para usar isto!'
+    same: ':x: Você não pode enviar dinheiro para você mesmo.'
+  interaction:
+    cancelled: '&cOperação cancelada.'
+    invalid: "&cPara cancelar digite 'cancelar'."
+    input-player:
+      - ""
+      - "&aInsira o nome do jogador desejado"
+      - "&8Digite 'cancelar' para cancelar."
+      - ""
+    input-money:
+      - ""
+      - "&aInsira a quantia que deseja transferir"
+      - "&8Digite 'cancelar' para cancelar."
+      - ""
+    confirm:
+      - ""
+      - " &6&lTRANSFERÊNCIA"
+      - ""
+      - "  &fEnviando &e@money &fpara &e@player"
+      - "  &fVocê tem &e10 segundos &fpara cancelar."
+      - "  &fDigite '&ccancelar&f' para cancelar."
+      - ""
+  purse:
+    chatMessage: '&3&lBOLSA &fO valor atual da bolsa está em &b$value'
+    high-status: 'em alta'
+    down-status: 'em queda'
+    # Para o jogador não achar que perdeu/ganhou dinheiro do nada
+    # Quando ele gastar/ganhar dinheiro com a loja do servidor, ou com as maquinas/spawners dele (para qualquer sistema que de/retire dinheiro)
+    # Um exemplo é uma loja por placas do próprio jogador usando ChestShop
+    # Será enviada estas mensagens abaixo
+    changed-value:
+      add: # Quando ele receber algum valor
+        more: '&3&LBOLSA &fVocê recebeu mais &a$value &fnesta transação.' # Bolsa maior que 100% = aumento de preço = recebe mais em vendas
+        minus: '&3&LBOLSA &fVocê perdeu &a$value &fnesta transação.' # Bolsa menor que 100% = diminuição de preço = recebe menos em vendas
+      withdraw: # Quando ele gastar um valor
+        more: '&3&LBOLSA &fVocê gastou &a$value &fa mais nesta transação.' # Bolsa maior que 100% = aumento de preço = mais gasto para comprar algo
+        minus: '&3&LBOLSA &fVocê deixou de gastar &a$value &fnesta transação.' # Bolsa emnor que 100% = diminuição de preço = menos gasto para comprar algo
+    equals:
+      icon: '&b➫'
+      message: '&bManteve'
+    devalued:
+      icon: '&c➘'
+      message: '&cDesvalorizou'
+    valued:
+      icon: '&a➚'
+      message: '&aValorizou'
+    updated:
+      # Aceita o nome da constante (BLOCK_NOTE_BLOCK_PLING) ou a chave do som (block.note_block.pling)
+      # Lista de sons: https://jd.papermc.io/paper/org/bukkit/Sound.html
+      # Se o som for inválido, será usado BLOCK_NOTE_BLOCK_PLING
+      sound: BLOCK_NOTE_BLOCK_PLING
+      message:
+        - ''
+        - ' &2&lBOLSA DE VALORES'
+        - ''
+        - ' &7A Bolsa de valores sofreu'
+        - ' &7alterações $operationMessage'
+        - ''
+        - '   &a│ &fCotação anterior &8➟ &c$lastvalue'
+        - '   &a│ &fCotação Atual &8➟ &a$newvalue'
+        - '   &a│ &fPróxima Atualização em &710 Minutos'
+        - ''
+  new-money-top:
+    # Habilitar mensagem e título de top,
+    # Altere para false caso queira desativar.
+    enable: true
+    # $player e $coins
+    message:
+      - ''
+      - '&2&l[$] &fO jogador &a$player &fé o novo &amagnata &fcom &a$$coins coins&f.'
+      - ''
+    # Use <ea> para separar o título do subtítulo (sem <ea> aparece só o título).
+    # Deixe vazio ('') para não enviar título, só a mensagem.
+    title: '&2&lMAGNATA<ea>&a$player &fé o novo &amagnata'
+  receiveCoins:
+    # Caso o jogador que esteja tentando enviar coins possua a permissão "economyadder.bypass",
+    # poderá enviar moedas para o jogador mesmo que ele tenha desativado o recebimento do mesmo.
+    toggleOff: '&cEste jogador está com o recebimento de moedas desativado.'
+    message: '&6&lBANCO &fVocê $toggleMessage &fo recebimento de moedas.'
+    enabled: '&a&lHABILITOU'
+    disabled: '&c&lDESABILITOU'
+  operations:
+    see: '&6&lBANCO &fVocê possui &e$amount&f de dinheiro.'
+    see-other: '&6&LBANCO &fO jogador &e$player&f possui&e $amount&f moedas.'
+    set: '&6&lBANCO &fVocê alterou o saldo de&e $player&f para&e $amount.'
+    add: '&6&lBANCO &fVocê adicionou&e $amount&f ao saldo de&e $player.'
+    remove: '&6&lBANCO &fVocê removeu&e $amount&f do saldo de&e $player.'
+    reset: '&6&lBANCO &fVocê zerou o saldo de&e $player.'
+    discord:
+      disabled: '&cEsta função está desabilitada.'
+      sendMoneyRequest: ':bookmark_tabs: Confirme a transação de **$coins** para **$player** ($discord) digitando `$command`.'
+      sended: ':sparkling_heart: Você enviou **$coins** para o jogador **$player** ($discord) com sucesso!'
+      nocoins: ':x: Você não tem coins suficientes para fazer isto!'
+      invalidAccount: ':x: O jogador especificado não possui conta no servidor'
+  transactions:
+    singular: 'transação'
+    plural: 'transações'
+    paid: '&6&lBANCO &fVocê acabou de realizar uma transação.&7 ($amount&c ➡&f $player&7)'
+    received: '&6&lBANCO &fVocê acaba de receber uma transação.&7 (&f$player&2 ➡&f $amount&7)'
+    is-yourself: '&cVocê não pode fazer uma transação para si mesmo.'
+    insufficient-amount: '&cVocê não tem dinheiro suficiente para completar esta transação.'
+    min-value: '&cO valor mínimo necessário para realizar uma operação é de $amount.'
+  npc-ranking:
+    wrong-position: '&cInsira uma posição acima de 0!'
+    position-already-defined: '&cEste posição já está definida!'
+    position-successful-created: '&aPosição do Ranking&f #$position&a foi definida com sucesso.'
+    position-not-yet-defined: '&cEsta posição não existe.'
+    position-successful-removed: '&aPosição do Ranking&f #$position&a foi removida com sucesso.'
+    position-reached-limit: '&cEsta posição não pode ser definida pois ela passa do limite do ranking. ($limit)'
+    npc-help:
+      - ''
+      - '&a&lEconomyAdder &8&l➡&f Ranking Visual'
+      - '&8(NPC | ArmorStand | Holograma)'
+      - ''
+      - '&a/money ranking add (posição)&8 -&7 Adicione uma posição ao ranking visual.'
+      - '&a/money ranking remove (posição)&8 -&7 Remova uma posição do ranking visual.'
+      - ''
+  checks:
+    created: '&aVocê criou um cheque no valor de &f$checkValue'
+    # '$checkTotalValue' = valor de todos os cheques somados
+    used: '&aVocê resgatou&f x$checkAmount&a cheque(s), o valor total é de &f$checkTotalValue'
+    tip: '&aVocê pode &lAGACHAR &apara usar todos os cheque de uma vez!'
+    received: '&aVocê recebeu um cheque de &f$sender&a no valor de &f$checkValue'
+    insufficient-value: '&cVocê não tem dinheiro suficiente para criar este cheque.'
+    min-value: '&cO valor mínimo necessário para realizar uma operação é de $amount.'
+  commands:
+    incorrect-target: '&cEste comando é destinado apenas à jogadores.'
+    incorrect-usage: '&cUso incorreto! Utilize: {usage}'
+    error: '&cOcorreu um erro durante a execução deste comando.'
+    no-permission: '&cVocê não tem permissão para utilizar este comando.'
+    help-command:
+      - ''
+      - '&a&lEconomyAdder &8&l➡&f Ajuda'
+      - ''
+      - '&a/money &8- &7Abra o menu do banco.'
+      - '&a/money ver [jogador] &8- &7Veja o dinheiro de outra pessoa.'
+      - '&a/money enviar (jogador) (quantia) &8- &7Envie uma quantia de dinheiro para outra pessoa.'
+      - '&a/money top &8- &7Veja os jogadores com as maiores fortunas de dinheiro do servidor.'
+      - '&a/money toggle &8- &7Ative/Desative o recebimento de coins.'
+      - '&a/money vincular &8- &7Vincular sua conta com o discord'
+      - '&a/money desvincular &8- &7Desvincular sua conta do discord'
+      - '&a/money ajuda &8- &7Veja esta mensagem.'
+      - '&a/bolsa &8- &7Informações sobre a bolsa.'
+      - '&a/cheque &8- &7Informações sobre o cheque.'
+      - ''
+
+    # mensagem que será enviada se o player tiver a permissão: 'economyadder.command.help.staff'
+    help-command-staff:
+      - ''
+      - '&a&lEconomyAdder &8&l➡&f Ajuda'
+      - ''
+      - '&a/money &8- &7Abra o menu do banco.'
+      - '&a/money ver [jogador] &8- &7Veja o dinheiro de outra pessoa.'
+      - '&a/money enviar (jogador) (quantia) &8- &7Envie uma quantia de dinheiro para outra pessoa.'
+      - '&a/money toggle &8- &7Ative/Desative o recebimento de coins.'
+      - '&a/money vincular &8- &7Vincular sua conta com o discord.'
+      - '&a/money desvincular &8- &7Desvincular sua conta do discord'
+      - '&a/money top &8- &7Veja os jogadores com as maiores fortunas de dinheiro do servidor.'
+      - '&a/money ajuda &8- &7Veja esta mensagem.'
+      - '&a/bolsa &8- &7Sistema de bolsa.'
+      - '&a/cheque &8- &7Sistema de cheque.'
+      - '&a/money set (jogador) (quantia)&8 -&7 Sete uma quantia para alguém.'
+      - '&a/money add (jogador) (quantia)&8 -&7 Adicione uma quantia para alguém.'
+      - '&a/money remove (jogador) (quantia)&8 -&7 Remova uma quantia de alguém.'
+      - '&a/money reset (jogador)&8 -&7 Resete a conta do jogador.'
+      - '&a/money ranking&8 -&7 Veja a ajuda para o sistema de ranking.'
+      - '&a/setbolsa (valor) &8- &7Altere o valor da bolsa.'
+      - '&a/bolsa give (player) (valor) &8- &7Adicione uma quantia a um jogador baseado na bolsa.'
+      - ''
+      - '&a/economyadder &8- &7Operações administrativas'
+      - ''
+    admin-command:
+      - ''
+      - '&a&lEconomyAdder &cADMIN &8&l➡&f Ajuda'
+      - ''
+      - '&a/economyadder &8- &7Exibir esta mensagem'
+      - '&a/economyadder converter (plugin) &8- &7Converta os dados de outros plugins'
+      - '&a/economyadder swipedata (tomysql, tosqlite) &8- &7Converta os dados entre MySQL e SQLite'
+      - '&a/economyadder backup [nome] &8- &7Criar um novo backup'
+      - '&a/economyadder read (nome) (backup/restaurar) &8- &7Ler um backup ou ponto de restauração'
+      - '&a/economyadder forceupdate &8- &7Forçar a atualização do ranking'
+      - '&a/economyadder rankingdebug &8- &7Caso seu servidor crashe, use esta função para limpar o ranking'
+      - ''
+      - ' &cAo ler um backup, todos os dados de jogadores serão apagados,'
+      - ' &ce os dados do backup serão utilizados.'
+      - ''
+    check-help-command:
+      - ''
+      - '&a&lEconomyAdder &8&l➡&f Sistema de cheque'
+      - ''
+      - '&a/cheque &8- &7Veja esta mensagem.'
+      - '&a/cheque criar (valor) [jogador] &8- &7Crie um cheque com uma certa quantia em dinheiro.'
+      - ''
+
+  # Opções válidas: 'DECIMAL' e 'LETTER'
+  format-type: 'LETTER' # letter = 1K, 1M etc... (usar os formatos configurados abaixo) | decimal = 1.000,00, 1.000.000,00 etc...
+  # Passivo de criação de quantos formatos quiser, basta adicionar seguindo o formato abaixo
+  currency-format:
+    - ''
+    - 'k'
+    - 'M'
+    - 'B'
+    - 'T'
+    - 'Q'
+    - 'QQ'
+    - 'S'
+    - 'SS'
+    - 'OC'
+    - 'N'
+    - 'D'
+    - 'UN'
+    - 'DD'
+    - 'TR'
+    - 'QT'
+    - 'QN'
+    - 'SD'
+    - 'SPD'
+    - 'OD'
+    - 'ND'
+    - 'VG'
+    - 'UVG'
+    - 'DVG'
+    - 'TVG'
+    - 'QTV'
+    - 'QNV'
+    - 'SEV'
+    - 'SPV'
+    - 'OVG'
+    - 'NVG'
+    - 'TG'

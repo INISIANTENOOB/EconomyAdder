@@ -1,0 +1,106 @@
+package com.economyadder.listener;
+
+import com.economyadder.EconomyAdder;
+import com.economyadder.listener.events.chat.DefaultChatListener;
+import com.economyadder.listener.events.chat.LegendChatListener;
+import com.economyadder.listener.events.chat.OpeNChatListener;
+import com.economyadder.listener.events.chat.UltimateChatListener;
+import com.economyadder.listener.events.check.CheckInteractListener;
+import com.economyadder.listener.events.operation.MoneyGiveListener;
+import com.economyadder.listener.events.operation.MoneySetListener;
+import com.economyadder.listener.events.operation.MoneyWithdrawListener;
+import com.economyadder.listener.events.others.RankingEntityListener;
+import com.economyadder.listener.events.transaction.TransactionRequestListener;
+import com.economyadder.listener.events.update.PurseListener;
+import com.economyadder.listener.events.update.RankingListener;
+import com.economyadder.listener.events.update.TopUpdateListener;
+import com.economyadder.listener.events.user.UpdateNickListener;
+import lombok.Data;
+import lombok.val;
+import org.bukkit.Bukkit;
+
+import java.util.Arrays;
+
+/**
+ * @author INISIANTENOOB
+ */
+@Data(staticConstructor = "of")
+public final class ListenerRegistry {
+
+    private final EconomyAdder plugin;
+
+    public void register() {
+        val logger = plugin.getLogger();
+        try {
+            val pluginManager = Bukkit.getPluginManager();
+
+            val rankingStorage = plugin.getRankingStorage();
+            val accountRepository = plugin.getAccountRepository();
+            val accountStorage = plugin.getAccountStorage();
+            val interactionRegistry = plugin.getInteractionRegistry();
+
+            val listeners = Arrays.asList(
+                    new MoneyGiveListener(),
+                    new MoneySetListener(),
+                    new MoneyWithdrawListener(),
+                    new PurseListener(),
+                    new TransactionRequestListener(),
+                    new TopUpdateListener(),
+                    new RankingEntityListener(),
+                    new RankingListener(
+                            accountRepository,
+                            rankingStorage,
+                            plugin.getRankingChatBody(),
+                            plugin.getGroupWrapperManager()
+                    ),
+                    new DefaultChatListener(interactionRegistry),
+                    new CheckInteractListener(plugin.getAccountStorage())
+            );
+
+            if (!accountStorage.isNickMode()) {
+                pluginManager.registerEvents(new UpdateNickListener(plugin.getAccountStorage()), plugin);
+            }
+
+            if (pluginManager.isPluginEnabled("nChat")) {
+
+                pluginManager.registerEvents(
+                        new OpeNChatListener(rankingStorage, interactionRegistry),
+                        plugin
+                );
+
+                logger.info("[Chat] Dependência 'nChat' sendo utilizada como plugin de Chat");
+
+            } else if (pluginManager.isPluginEnabled("Legendchat")) {
+
+                pluginManager.registerEvents(
+                        new LegendChatListener(rankingStorage, interactionRegistry),
+                        plugin
+                );
+
+                logger.info("[Chat] Dependência 'LegendChat' sendo utilizada como plugin de Chat");
+
+            } else if (pluginManager.isPluginEnabled("UltimateChat")) {
+
+                pluginManager.registerEvents(
+                        new UltimateChatListener(rankingStorage, interactionRegistry),
+                        plugin
+                );
+
+                logger.info("[Chat] Dependência 'UltimateChat' sendo utilizada como plugin de Chat");
+
+            } else {
+
+                logger.info("[Chat] Nenhum plugin compatível de chat foi encontrado (caso exista um, solicite suporte para adição do mesmo)");
+                logger.info("[Chat] Usando apenas o chat padrão do minecraft, pode conter problemas");
+            }
+
+            listeners.forEach(listener -> pluginManager.registerEvents(listener, plugin));
+
+            logger.info("Foram registrados " + listeners.size() + " listeners com sucesso!");
+        } catch (Throwable t) {
+            t.printStackTrace();
+            logger.severe("Não foi possível registrar os listeners.");
+        }
+    }
+
+}

@@ -1,0 +1,101 @@
+######################################
+#                                    #
+#              ATENÇÃO               #
+#                                    #
+######################################
+
+# Esta integração utiliza um plugin à parte, o DiscordSRV
+# Resumidamente, é um plugin que simplifica a vinculação de contas com o seu servidor
+# Fazendo assim ter apenas um comando de vinculação para todos os plugins
+# A quantidade de pessoas pedindo suporte ao plugin foi gigantesca, então decidimos tornar obrigatório usar
+# Caso não queira usar a integração via discord, apenas desabilite logo abaixo
+# Não sabe como fazer? Veja este vídeo: TODO
+
+# Configuração geral do sistema
+config:
+  # Habilitar/desabilitar integração com o discord
+  enable: true
+  # Prefix dos comandos
+  prefix: "coins!"
+
+# Configuração dos emojis
+# Para colocar um emoji do seu servidor (pode ser até gif), envie uma mensagem em qualquer canal
+# com o seguinte conteúdo: '\:nomedoemoji:'
+# você terá enviado algo parecido com <:nomedoemoji:19128219219>
+# pegue esta mensagem e coloque no campo que deseja
+emojis:
+  # Emoji de erro
+  error: ":x:"
+  # Emoji de argumento inválido
+  invalid: ":exclamation:"
+  # Emoji de carregamento
+  loading: ":compass:"
+  # Emoji de sucesso
+  success: ":white_check_mark:"
+
+embed:
+  viewMoney:
+    # Título do embed (suporta o placeholder $player)
+    title: ':bank: Banco de $player'
+    # Imagem do embed (suporta o placeholder $player)
+    image: 'https://minotar.net/avatar/$player'
+    # Imagem do footer (suporta o placeholder $player)
+    imagefooter: ''
+    # Mensagem do footer (suporta o placeholder $player)
+    footer: '© EconomyAdder'
+    # Adicionar data no footer
+    date: true
+    # Cor do embed
+    # caso não saiba coloração HEX, utilize o site abaixo
+    # https://www.hexcolortool.com/
+    color: '#36bfa6'
+    # Corpo do texto
+    fields:
+      # Aqui você pode adicionar quantos campos quiser
+      # Placeholders para title $coinName e $player
+      # Placeholders para text $money $player $coinName $transactionsmoney $transactions $lastTransactionMessage
+      info:
+        inline: false
+        title: ':placard: Informações do jogador'
+        text: '$userTag'
+      money:
+        inline: true
+        title: ':moneybag: Dinheiro no banco'
+        text: '$money coins'
+      transactions:
+        inline: true
+        title: ':arrows_counterclockwise: Dinheiro movimentado'
+        text: '$transactionsmoney coins ($transactions transações)'
+      receiveMoney:
+        inline: true
+        title: ':inbox_tray: Recebimento de $coinName'
+        text: '$ableToCoins'
+      blankLine:
+        inline: false
+        blank: true
+      lastTransaction:
+        inline: false
+        title: ':information_source: Última transação'
+        text: '$lastTransactionMessage'
+  top:
+    title: ':bank: Jogadores mais ricos'
+    imagefooter: ''
+    footer: '© EconomyAdder'
+    date: true
+    color: '#36bfa6'
+    topEmoji: ':gem: '
+    line: '**$positionº** $prefix$username - $amount $ coins'
+    description: ':book: Venha se tornar rico em nosso servidor!'
+  help:
+    title: ':placard: Precisando de ajuda?'
+    image: 'https://images.vexels.com/media/users/3/152347/isolated/preview/27304b9b14ce9bd8a28ca637ed92070e-icone-de-ponto-de-interrogacao-do-circulo-azul.png'
+    imagefooter: ''
+    footer: '© EconomyAdder'
+    date: true
+    color: '#107373'
+    description:
+      - ':information_source: Veja todos os comandos de economia no discord'
+      - ''
+      - ' :book: coins!ver [jogador] **|** Veja as moedas do jogador citado'
+      - ' :inbox_tray: coins!pay [jogador] [coins] **|** Enviar dinheiro ao jogador citado'
+      - ' :bank: coins!top **|** Veja os jogadores mais ricos'

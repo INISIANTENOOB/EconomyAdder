@@ -1,0 +1,178 @@
+plugins {
+    id 'java'
+
+    id 'com.gradleup.shadow' version '9.2.2'
+    id 'net.minecrell.plugin-yml.bukkit' version '0.6.0'
+}
+
+group 'com.economyadder'
+version "1.0.0"
+
+tasks.build.dependsOn('shadowJar')
+
+repositories {
+    mavenCentral()
+
+    // spigot / paper
+
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+    maven { url = 'https://oss.sonatype.org/content/groups/public/' }
+
+    // libs
+
+    maven { url = 'https://repo.codemc.org/repository/maven-public/' }
+    maven { url = 'https://repo.codemc.io/repository/maven-public/' }
+    maven { url = 'https://repo.codemc.io/repository/maven-releases/' } // packetevents (npc-lib)
+    maven { url = 'https://repo.citizensnpcs.co/' }
+    maven { url = 'https://m2.dv8tion.net/releases' }
+    maven { url = 'https://jitpack.io/' }
+    maven { url = 'https://repo.nickuc.com/maven2/' }
+    maven { url = 'https://nexus.scarsz.me/content/groups/public/' }
+    maven { url = 'https://raw.githubusercontent.com/FabioZumbi12/UltimateChat/mvn-repo/' }
+}
+
+
+// Libs antigas (ex: VaultAPI 1.7) puxam bukkit/spigot-api antigos e conflitam com o paper-api
+configurations.configureEach {
+    exclude group: 'org.bukkit', module: 'bukkit'
+    exclude group: 'org.bukkit', module: 'craftbukkit'
+    exclude group: 'org.spigotmc', module: 'spigot-api'
+    exclude group: 'org.spigotmc', module: 'spigot'
+}
+
+// Testar outra versão: ./gradlew compileJava -PpaperApi=26.3.build.263-stable
+def paperApi = findProperty('paperApi') ?: '1.21.11-R0.1-SNAPSHOT'
+if (!paperApi.startsWith('1.')) {
+    // a API 26.x é publicada para Java 25; o bytecode continua em Java 21
+    configurations.compileClasspath {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25) }
+    }
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:${paperApi}"
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    compileOnly 'com.google.guava:guava:33.3.1-jre' // fornecido pelo Paper em runtime
+    compileOnly 'com.google.code.gson:gson:2.11.0' // fornecido pelo Paper em runtime
+
+    compileOnly 'com.github.PlaceholderAPI:PlaceholderAPI:2.10.9'
+    compileOnly 'com.gmail.filoghost.holographicdisplays:holographicdisplays-api:2.4.0'
+    compileOnly 'com.github.decentsoftware-eu:decentholograms:2.8.3'
+    compileOnly 'com.github.MilkBowl:VaultAPI:1.7'
+    compileOnly 'com.nickuc.chat:nchat-api:4.2'
+    compileOnly('com.discordsrv:discordsrv:1.30.5') { transitive = false }
+    compileOnly('br.net.fabiozumbi12.UltimateChat:UltimateChat-Spigot:1.9.1') { transitive = false }
+    compileOnly('com.github.Zrips:CMI-API:9.8.6.4') { transitive = false }
+    compileOnly('com.github.Zrips:CMILib:1.6.0.4') { transitive = false }
+    compileOnly fileTree('libs') // jars locais opcionais
+
+    implementation 'io.github.juliarn:npc-lib-api:3.0.0-beta.18'
+    implementation 'io.github.juliarn:npc-lib-bukkit:3.0.0-beta.18'
+    implementation 'io.github.juliarn:npc-lib-common:3.0.0-beta.18'
+
+    implementation 'com.github.HenryFabio.configuration-injector:bukkit:1.0.2'
+    implementation 'com.github.HenryFabio:sql-provider:9561f20fd2'
+
+    implementation 'com.github.SaiintBrisson.command-framework:bukkit:1.2.0'
+    implementation 'de.tr7zw:item-nbt-api:2.16.1'
+
+    implementation 'com.github.ben-manes.caffeine:caffeine:2.9.0' // 3.0.0 or higher is for java 11+
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+
+    def lombok = 'org.projectlombok:lombok:1.18.42'
+    compileOnly lombok
+    annotationProcessor lombok
+}
+
+bukkit {
+    main = 'com.economyadder.EconomyAdder'
+    authors = ['INISIANTENOOB']
+    version = "${project.version}"
+    depend = ['Vault']
+    // '1.13' para servidores antigos não recusarem o jar antes do ServerCompatibility rodar
+    apiVersion = '1.13'
+    load = 'STARTUP'
+    softDepend = [
+            'DecentHolograms',
+            'ProtocolLib',
+            'CMI',
+            'SkinsRestorer',
+            'HolographicDisplays',
+            'PlaceholderAPI',
+            'Legendchat',
+            'UltimateChat',
+            'nChat',
+            'DiscordSRV'
+    ]
+}
+
+shadowJar {
+    archiveFileName = "${project.name}-${project.version}.jar"
+
+    relocate 'com.github.juliarn.npclib', 'com.economyadder.libs.npclib'
+
+    relocate 'com.henryfabio.minecraft.configinjector', 'com.economyadder.libs.configinjector'
+    relocate 'com.henryfabio.minecraft.inventoryapi', 'com.economyadder.libs.inventoryapi'
+
+    relocate 'com.henryfabio.sqlprovider', 'com.economyadder.libs.sqlprovider'
+    relocate 'com.zaxxer.hikari', 'com.economyadder.libs.hikari'
+
+    relocate 'com.github.benmanes.caffeine', 'com.economyadder.libs.caffeine'
+
+    relocate 'me.saiintbrisson.minecraft.command', 'com.economyadder.libs.command.common'
+    relocate 'me.saiintbrisson.bukkit.command', 'com.economyadder.libs.command.bukkit'
+
+    relocate 'de.tr7zw.changeme.nbtapi', 'com.economyadder.libs.nbtapi'
+    relocate 'de.tr7zw.annotations', 'com.economyadder.libs.annotations'
+
+    relocate 'com.google.errorprone.annotations', 'com.economyadder.libs.annotations'
+
+    // npc-lib 3.0.0-beta.18 (packetevents 2.14.0, adventure, geantyref)
+    relocate 'net.kyori', 'com.economyadder.libs.kyori'
+    relocate 'io.papermc.lib', 'com.economyadder.libs.paperlib'
+    relocate 'io.leangen.geantyref', 'com.economyadder.libs.geantyref'
+    relocate 'io.github.retrooper', 'com.economyadder.libs.retrooper'
+    relocate 'com.github.retrooper', 'com.economyadder.libs.retrooper'
+
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+// Compiladas para Java 8 para mostrar "Versão não suportada." em servidores antigos em vez de um erro
+def bootstrapClasses = [
+        'com/economyadder/EconomyAdder.java',
+        'com/economyadder/ServerCompatibility.java'
+]
+
+compileJava {
+    options.encoding = 'UTF-8'
+
+    doLast {
+        def outputDir = destinationDirectory.get().asFile
+        def sources = bootstrapClasses.collect { file("src/main/java/${it}").path }
+        def args = [
+                '--release', '8',
+                '-Xlint:-options',
+                '-encoding', 'UTF-8',
+                '-proc:full',
+                '-cp', (classpath.files + [outputDir]).join(File.pathSeparator),
+                '-processorpath', options.annotationProcessorPath.files.join(File.pathSeparator),
+                '-d', outputDir.path
+        ] + sources
+
+        // processo separado: o Lombok não funciona com o javac dentro do Gradle
+        def argFile = new File(temporaryDir, 'bootstrap-javac.args')
+        argFile.text = args.collect { '"' + it.replace('\\', '/') + '"' }.join('\n')
+
+        def javac = new File(System.getProperty('java.home'), 'bin/javac').path
+        def process = new ProcessBuilder(javac, "@${argFile.path}").redirectErrorStream(true).start()
+        def output = process.inputStream.text
+        if (process.waitFor() != 0) {
+            throw new GradleException("Falha ao compilar as classes de inicialização para Java 8:\n${output}")
+        }
+    }
+}

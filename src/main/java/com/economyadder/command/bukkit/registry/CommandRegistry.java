@@ -1,0 +1,68 @@
+package com.economyadder.command.bukkit.registry;
+
+import com.economyadder.EconomyAdder;
+import com.economyadder.command.bukkit.CheckCommand;
+import com.economyadder.command.bukkit.MoneyCommand;
+import com.economyadder.command.bukkit.EconomyAdderCommand;
+import com.economyadder.command.bukkit.PurseCommand;
+import com.economyadder.configuration.FeatureValue;
+import com.economyadder.configuration.MessageValue;
+import com.economyadder.configuration.PurseValue;
+import lombok.Data;
+import me.saiintbrisson.bukkit.command.BukkitFrame;
+import me.saiintbrisson.minecraft.command.message.MessageHolder;
+import me.saiintbrisson.minecraft.command.message.MessageType;
+
+/**
+ * @author INISIANTENOOB
+ */
+@Data(staticConstructor = "of")
+public final class CommandRegistry {
+
+    private final EconomyAdder plugin;
+
+    public void register() {
+        try {
+            BukkitFrame bukkitFrame = new BukkitFrame(plugin);
+
+            bukkitFrame.registerCommands(
+                    new MoneyCommand(
+                            plugin,
+                            plugin.getAccountStorage(),
+                            plugin.getLocationManager()
+                    ),
+                    new EconomyAdderCommand(
+                            plugin.getBackupManager(),
+                            plugin.getRankingStorage(),
+                            plugin.getAccountStorage(),
+                            plugin.getConversorManager()
+                    )
+            );
+
+            if (FeatureValue.get(FeatureValue::checkSystemEnabled)) {
+                bukkitFrame.registerCommands(
+                        new CheckCommand(plugin.getAccountStorage())
+                );
+            }
+
+            if (PurseValue.get(PurseValue::enable)) {
+                bukkitFrame.registerCommands(
+                        new PurseCommand()
+                );
+            }
+
+            MessageHolder messageHolder = bukkitFrame.getMessageHolder();
+
+            messageHolder.setMessage(MessageType.ERROR, MessageValue.get(MessageValue::error));
+            messageHolder.setMessage(MessageType.INCORRECT_TARGET, MessageValue.get(MessageValue::incorrectTarget));
+            messageHolder.setMessage(MessageType.INCORRECT_USAGE, MessageValue.get(MessageValue::incorrectUsage));
+            messageHolder.setMessage(MessageType.NO_PERMISSION, MessageValue.get(MessageValue::noPermission));
+
+            plugin.getLogger().info("Comandos registrados com sucesso.");
+        } catch (Throwable t) {
+            t.printStackTrace();
+            plugin.getLogger().severe("Não foi possível registrar os comandos.");
+        }
+    }
+
+}
